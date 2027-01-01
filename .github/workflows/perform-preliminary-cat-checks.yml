@@ -1,20 +1,16 @@
 name: Perform preliminary checks on cats in PR
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - reopened
       - synchronize
+      - ready_for_review
     branches:
       - main
-    paths:
-      - 'cats/*.png'
-      - 'cats_2/*.png'
 
 permissions:
-  issues: write
-  pull-requests: write
   contents: read
 
 jobs:
@@ -24,108 +20,45 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: pr-code
-          fetch-depth: 0
-      
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base-repo
+          persist-credentials: false
+
       - uses: actions/checkout@v5
         with:
-          repository: ${{ github.repository }}
-          ref: ${{ github.base_ref }}
-          path: main-repo
+          path: pr-history
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            base-repo/scripts/requirements/cat_checker.txt
+            base-repo/scripts/requirements/base.txt
 
-      - name: Install dependencies
-        run: | 
-          pip install pillow
+      - name: Install checker dependencies
+        run: python -m pip install -r base-repo/scripts/requirements/cat_checker.txt
 
-      - name: Determine new / modified cats
-        id: changes
+      - name: Check all submitted cat images
+        id: check
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RESULT_DIR: ${{ runner.temp }}/cat-check-results
         run: |
-          set -e
-          cd pr-code
+          python base-repo/scripts/cat_pr_checks.py \
+            --repo pr-history --base "$BASE_SHA" --head "$HEAD_SHA" --output-dir "$RESULT_DIR"
 
-          if [[ "${{ github.event.action }}" == "opened" || "${{ github.event.action }}" == "reopened" ]]; then
-              png_files=$(git diff --name-status $(git merge-base origin/${{ github.base_ref }} HEAD) HEAD \
-                          | awk '$1=="A" || $1=="M" {print $2}' \
-                          | grep -E '^(cats|cats_2)/.*\.png$' || true)
-          else
-              latest_commit="${{ github.event.after }}"
-              png_files=$(git diff-tree --no-commit-id --name-status -r "$latest_commit" \
-                          | awk '$1=="A" || $1=="M" {print $2}' \
-                          | grep -E '^(cats|cats_2)/.*\.png$' || true)
-          fi
-
-          echo "png_files<<EOF" >> $GITHUB_OUTPUT
-          echo "$png_files" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
-
-      - name: Run script for new / modified cats
-        run: |
-          if [[ -z "${{ steps.changes.outputs.png_files }}" ]]; then
-            echo "No PNGs changed."
-            exit 0
-          fi
-
-          # Safely convert multi-line string to array
-          mapfile -t files <<< "${{ steps.changes.outputs.png_files }}"
-
-          for f in "${files[@]}"; do
-            echo "Running script on '$f'"
-            python main-repo/scripts/cat_checker.py "pr-code/$f"
-          done
-
-      - name: Collect reports
-        id: collect-reports
-        run: |
-          set -e
-          found_reports=0
-          cd main-repo
-
-          for f in reports/*_preliminary_check_report.md; do
-            if [ -e "$f" ]; then
-              found_reports=1
-              echo "Processing $f"
-
-              comment_body="${comment_body}$(cat "$f")"$'\n\n'
-            fi
-          done
-
-          if [ "$found_reports" -eq 1 ]; then
-            {
-              echo "comment_body<<EOF"
-              echo "$comment_body"
-              echo "EOF"
-              echo "found_reports=$found_reports"
-            } >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Upload report images as artifact
+      - name: Upload check reports and annotations
         uses: actions/upload-artifact@v4
-        id: cat-check-artifact-upload
         with:
-          name: cat-check-images
-          path: main-repo/reports/*_changes.png
-          if-no-files-found: ignore
-      
-      - name: Post PR comment with results
-        if: steps.collect-reports.outputs.found_reports == '1'
-        uses: peter-evans/create-or-update-comment@v4
-        with:
-          token: ${{ secrets.CAT_CHECKER_BOT_TOKEN }}
-          issue-number: ${{ github.event.pull_request.number }}
-          body: |
-            ## Preliminary Cat Check Results ##
-            <small>This is an automated action — final PR approval will be performed manually by a human reviewer.</small>
-            <small>Any template violations are highlighted in red in the uploaded images</small>
+          name: cat-check-results
+          path: ${{ runner.temp }}/cat-check-results/
+          if-no-files-found: error
 
-            ${{ steps.collect-reports.outputs.comment_body }}
-
-            ---
-            You can download the uploaded images using the link(s) below: 
-            [cat-check-images](${{ steps.cat-check-artifact-upload.outputs.artifact-url }})
-
+      - name: Fail after reporting invalid submissions
+        if: steps.check.outcome == 'failure'
+        run: exit 1
