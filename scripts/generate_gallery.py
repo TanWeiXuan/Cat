@@ -109,9 +109,9 @@ def render_gallery(entries: list[CatEntry]) -> str:
             gallery_table(cats[index : index + CATS_PER_ROW])
             for index in range(0, len(cats), CATS_PER_ROW)
         ]
-        summary = f"<details>\n<summary>{pose.capitalize()} cats ({len(cats)})</summary>"
-        sections.append("\n\n".join([summary, *tables, "</details>"]))
-    return f"\n{len(entries)} cats in the collection.\n\n" + "\n\n".join(sections) + "\n\n"
+        heading = f"#### {pose.capitalize()} Cat gallery ({len(cats)})"
+        sections.append("\n\n".join(["---", heading, *tables]))
+    return f"\n{len(entries)} cats and counting.\n\n" + "\n\n".join(sections) + "\n\n"
 
 
 def write_if_changed(path: Path, content: bytes) -> None:

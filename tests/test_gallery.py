@@ -46,9 +46,10 @@ def test_update_rebuilds_the_gallery_and_updates_changed_previews(
     assert markdown.startswith(BEFORE)
     assert markdown.endswith(AFTER)
     assert b"\n" not in markdown.replace(b"\r\n", b"")
-    assert b"2 cats in the collection." in markdown
-    assert b"<summary>Sitting cats (1)</summary>" in markdown
-    assert b"<summary>Standing cats (1)</summary>" in markdown
+    assert b"2 cats and counting." in markdown
+    assert b"<details" not in markdown
+    assert b"#### Sitting Cat gallery (1)" in markdown
+    assert b"#### Standing Cat gallery (1)" in markdown
     assert b"|:---:|" in markdown
     assert b'alt="Sitting cat, otter"' in markdown
     assert b'alt="Standing cat, ^_^"' in markdown

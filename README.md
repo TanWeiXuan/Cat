@@ -1,35 +1,41 @@
-# Cat
+# Cat.
 
-Two poses, one black brush. Give a cat an expression and add it to the collection.
+#### Cat Web Editor
 
-**[Draw a sitting cat in the web editor](https://tanweixuan.github.io/Cat-pages/)** · [Browse the gallery](#cat-gallery) · [Get the stickers](#telegram-stickers)
+Too lazy to open Microsoft Paint? Draw your cat [here](https://tanweixuan.github.io/Cat-pages/).
 
-<a href="cats/cat_sitting_otter.png"><img src="scripts/misc/jpeg_cats/cat_sitting_otter.jpg" width="30%" alt="Sitting otter cat sticking out its tongue"></a>
-<a href="cats_2/cat_standing_angry.png"><img src="scripts/misc/jpeg_cats_2/cat_standing_angry.jpg" width="30%" alt="Standing cat with an angry frown"></a>
-<a href="cats/cat_sitting_uwu.png"><img src="scripts/misc/jpeg_cats/cat_sitting_uwu.jpg" width="30%" alt="Sitting cat with closed eyes and a contented smile"></a>
+#### How to contribute
 
-## Contribute a cat
+1. Create a copy of `cat_sitting_template.png` or `cat_standing_template.png` in the [`cat_templates`](cat_templates/) folder.
+2. Open the file in *Microsoft Paint*.
+3. Draw your cat.
+   - Only use the `Brush` tool.
+   - Use **Black** (`#000000`).
+   - Avoid exceeding the outline of the template.
+   - A mouse or touchpad is recommended.
+4. Rename the file to `cat_sitting_XXXXXXXX.png` or `cat_standing_XXXXXXXX.png`, replacing `XXXXXXXX` with something that describes what you have drawn.
+5. Raise a pull request with your newly drawn cat(s).
+   - Sitting cats go in `cats/`.
+   - Standing cats go in `cats_2/`.
 
-1. Draw a sitting cat in the web editor and download the PNG. To draw either pose in Microsoft Paint, start with a copy of the matching [template](cat_templates/).
-2. Draw on the white interior with a black (`#000000`) brush. Keep the original outline, blue background, and 2520 × 1680 canvas.
-3. Give your cat a descriptive name. Save a sitting cat as `cats/cat_sitting_sleepy.png` or a standing cat as `cats_2/cat_standing_sleepy.png`, replacing `sleepy` with your name for the drawing.
-4. Open a pull request with your PNG. See the [contribution guide](CONTRIBUTING.md) for the full instructions and local checks.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for more details.
 
-## Telegram stickers
+#### Cat Telegram Stickers
 
-- [Add Sitting Cats to Telegram](https://t.me/addstickers/Sitting_Cats_by_CatStickerMaker_bot)
-- [Add Standing Cats to Telegram](https://t.me/addstickers/Standing_Cats_by_CatStickerMaker_bot)
+Submitted cats are also available as Telegram stickers!
 
-## Cat gallery
+- Sitting Cats — [Add to Telegram](https://t.me/addstickers/Sitting_Cats_by_CatStickerMaker_bot)
+- Standing Cats — [Add to Telegram](https://t.me/addstickers/Standing_Cats_by_CatStickerMaker_bot)
 
-Open either pose below to find a cat. Each name links to the original PNG. The [JSON catalogue](cats.json) lists every name, pose, image and thumbnail.
+#### Cat gallery.
 
 <!-- BEGIN CAT GALLERY -->
 
-153 cats in the collection.
+153 cats and counting.
 
-<details>
-<summary>Sitting cats (98)</summary>
+---
+
+#### Sitting Cat gallery (98)
 
 |<img loading="lazy" src="scripts/misc/jpeg_cats/cat_sitting_%24_%24.jpg" width="200" alt="Sitting cat, $_$" />|<img loading="lazy" src="scripts/misc/jpeg_cats/cat_sitting_0.jpg" width="200" alt="Sitting cat, 0" />|<img loading="lazy" src="scripts/misc/jpeg_cats/cat_sitting_1.jpg" width="200" alt="Sitting cat, 1" />|
 |:---:|:---:|:---:|
@@ -163,10 +169,9 @@ Open either pose below to find a cat. Each name links to the original PNG. The [
 |:---:|:---:|
 |[uwu](cats/cat_sitting_uwu.png)|[vampire](cats/cat_sitting_vampire.png)|
 
-</details>
+---
 
-<details>
-<summary>Standing cats (55)</summary>
+#### Standing Cat gallery (55)
 
 |<img loading="lazy" src="scripts/misc/jpeg_cats_2/cat_standing_0.jpg" width="200" alt="Standing cat, 0" />|<img loading="lazy" src="scripts/misc/jpeg_cats_2/cat_standing_10.jpg" width="200" alt="Standing cat, 10" />|<img loading="lazy" src="scripts/misc/jpeg_cats_2/cat_standing_11.jpg" width="200" alt="Standing cat, 11" />|
 |:---:|:---:|:---:|
@@ -243,7 +248,5 @@ Open either pose below to find a cat. Each name links to the original PNG. The [
 |<img loading="lazy" src="scripts/misc/jpeg_cats_2/cat_standing_uwu.jpg" width="200" alt="Standing cat, uwu" />|
 |:---:|
 |[uwu](cats_2/cat_standing_uwu.png)|
-
-</details>
 
 <!-- END CAT GALLERY -->
