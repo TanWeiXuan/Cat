@@ -1,7 +1,6 @@
 import pytest
-from PIL import Image
-
 from cat_to_ascii import image_to_ascii, main, render
+from PIL import Image
 
 
 def test_brightness():

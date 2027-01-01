@@ -2,7 +2,6 @@ import argparse
 from pathlib import Path
 
 import pytest
-
 from common.config import POSES
 from common.validation import cat_name, pose_for, validate_path
 

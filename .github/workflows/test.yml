@@ -1,0 +1,47 @@
+name: Test the cat tools
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            scripts/requirements.txt
+            scripts/requirements/*.txt
+      - name: Install development and runtime dependencies
+        run: |
+          python -m pip install -r scripts/requirements/dev.txt -r scripts/requirements.txt
+          python -m pip check
+      - name: Check Python and run the test suite
+        run: |
+          ruff check .
+          ruff format --check .
+          python -m pytest -q
+      - name: Validate workflow syntax
+        run: |
+          file=actionlint_1.7.12_linux_amd64.tar.gz
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/rhysd/actionlint/releases/download/v1.7.12/$file" -o "$RUNNER_TEMP/$file"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/$file" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -shellcheck=""

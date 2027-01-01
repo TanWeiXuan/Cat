@@ -1,8 +1,7 @@
 import pytest
-from PIL import Image
-
 from cat_converter import convert_cat
 from common import config
+from PIL import Image
 
 
 def test_conversion_preserves_existing_work(tmp_path, monkeypatch):

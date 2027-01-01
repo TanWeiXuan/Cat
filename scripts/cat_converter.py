@@ -3,9 +3,8 @@
 import argparse
 from pathlib import Path
 
-from PIL import Image
-
 from common.validation import cat_name, pose_for, validate_path
+from PIL import Image
 
 CAT_REGIONS = [(1075, 115, 1520, 465), (1150, 115, 1480, 550)]
 

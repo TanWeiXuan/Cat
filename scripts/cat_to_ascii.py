@@ -5,10 +5,9 @@ import os
 from bisect import bisect_left
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
-
 from common.config import BACKGROUND_RGBA
 from common.validation import pose_for
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ASCII_BRIGHTNESS_CHARS = (
     r"   ':_,^=;><+!rc*/z?sLTv)J7(|Fi{C}fI31tlu[neoZ5Yxjya]2ESwqkP6h9d4VpOGbUAKXHm8RD#$Bg0MNWQ%&@"
