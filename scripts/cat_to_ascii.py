@@ -6,8 +6,9 @@ from bisect import bisect_left
 from pathlib import Path
 
 from common.config import BACKGROUND_RGBA
+from common.image_utils import color_mask
 from common.validation import pose_for
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ASCII_BRIGHTNESS_CHARS = (
     r"   ':_,^=;><+!rc*/z?sLTv)J7(|Fi{C}fI31tlu[neoZ5Yxjya]2ESwqkP6h9d4VpOGbUAKXHm8RD#$Bg0MNWQ%&@"
@@ -117,9 +118,7 @@ def prepare_cat_image(cat_image_path: Path, roi: tuple[int, int, int, int]) -> I
     with Image.open(cat_image_path) as source:
         image = source.crop(roi).convert("RGB")
     # Keep antialiased outline pixels intact.
-    mask = Image.new("RGB", image.size, BACKGROUND_RGBA[:3])
-    r, g, b = ImageChops.difference(image, mask).split()
-    background = ImageChops.lighter(ImageChops.lighter(r, g), b).point([255] + [0] * 255)
+    background = color_mask(image.split(), BACKGROUND_RGBA[:3])
     image.paste((0, 0, 0), mask=background)
     return image
 

@@ -12,6 +12,7 @@ from struct import error as StructError
 from typing import BinaryIO
 
 from common.config import BACKGROUND_RGBA, BASE_DIR, POSES, Pose
+from common.image_utils import color_mask
 from common.validation import cat_name, validate_path
 from PIL import Image, ImageChops
 
@@ -41,18 +42,6 @@ class CheckResult:
         return Status.FAILED in self.checks.values()
 
 
-def template_color_mask(
-    channels: tuple[Image.Image, ...], color: tuple[int, int, int, int]
-) -> Image.Image:
-    return reduce(
-        ImageChops.multiply,
-        (
-            channel.point([255 if value == component else 0 for value in range(256)])
-            for channel, component in zip(channels, color, strict=True)
-        ),
-    )
-
-
 def check_if_within_template_outline_highlight_changes(
     template_image: Image.Image, cat_image: Image.Image
 ) -> tuple[bool, Image.Image]:
@@ -62,8 +51,8 @@ def check_if_within_template_outline_highlight_changes(
     # A difference in any channel counts, including alpha and RGB under transparency.
     difference = ImageChops.difference(template, cat)
     changed = reduce(ImageChops.lighter, difference.split()).point([0] + [255] * 255)
-    violations = ImageChops.multiply(changed, template_color_mask(channels, BACKGROUND_RGBA))
-    decorations = ImageChops.multiply(changed, template_color_mask(channels, (255, 255, 255, 255)))
+    violations = ImageChops.multiply(changed, color_mask(channels, BACKGROUND_RGBA))
+    decorations = ImageChops.multiply(changed, color_mask(channels, (255, 255, 255, 255)))
 
     overlay = Image.new("RGBA", template.size)
     overlay.paste((255, 0, 0, 128), mask=violations)
