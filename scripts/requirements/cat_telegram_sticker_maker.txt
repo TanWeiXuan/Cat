@@ -1,2 +1,2 @@
 -r base.txt
-python-telegram-bot==22.5
+python-telegram-bot==22.8
