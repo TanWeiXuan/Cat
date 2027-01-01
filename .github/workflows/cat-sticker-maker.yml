@@ -3,37 +3,109 @@ name: Make Cat Stickers
 on:
   workflow_dispatch:
     inputs:
-      branch_name:
-        description: 'Branch to run the workflow on'
-        required: true
-        default: 'main'
+      publish:
+        description: Apply the plan to Telegram
+        type: boolean
+        default: false
+      allow_removals:
+        description: Include managed stickers whose PNG was deleted
+        type: boolean
+        default: false
+      use_repository_state:
+        description: Use the reviewed scripts/sticker-state.json checkpoint
+        type: boolean
+        default: false
 
-permissions: write-all
+permissions:
+  actions: read
+  contents: read
 
 jobs:
   run-script:
+    if: github.repository == 'TanWeiXuan/Cat' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    concurrency:
+      group: cat-sticker-sync
+      cancel-in-progress: false
 
     steps:
       - uses: actions/checkout@v5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          ref: ${{ github.event.inputs.branch_name }}
-  
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            scripts/requirements/cat_telegram_sticker_maker.txt
+            scripts/requirements/base.txt
 
-      - name: Cache pip dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('scripts/requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-    
       - name: Install dependencies
-        run: pip install -r scripts/requirements.txt
+        run: python -m pip install -r scripts/requirements/cat_telegram_sticker_maker.txt
 
-      - run: python scripts/cat_telegram_sticker_maker.py ${{ secrets.CAT_STICKER_MAKER_BOT_TOKEN }} ${{ secrets.TELEGRAM_USER_ID }}
-     
+      - name: Restore sticker state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          USE_REPOSITORY_STATE: ${{ inputs.use_repository_state }}
+        run: |
+          state_dir="$RUNNER_TEMP/cat-sticker-sync"
+          mkdir -p "$state_dir"
+          if [[ "$USE_REPOSITORY_STATE" == "true" ]]; then
+            cp scripts/sticker-state.json "$state_dir/sticker-state.json"
+            exit
+          fi
+
+          artifacts=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=cat-sticker-state&per_page=100" \
+            --jq '.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main") | [.id, .workflow_run.id] | @tsv')
+          while read -r artifact_id run_id; do
+            [[ -n "$artifact_id" && -n "$run_id" ]] || continue
+            trusted=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" \
+              --jq '.path == ".github/workflows/cat-sticker-maker.yml" and .event == "workflow_dispatch" and .head_branch == "main"')
+            if [[ "$trusted" == "true" ]]; then
+              gh run download "$run_id" --name cat-sticker-state --dir "$state_dir"
+              test -f "$state_dir/sticker-state.json"
+              exit
+            fi
+          done < <(sort -nr <<< "$artifacts")
+          if [[ -f scripts/sticker-state.json ]]; then
+            cp scripts/sticker-state.json "$state_dir/sticker-state.json"
+          fi
+
+      - name: Check the current main revision
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            echo "Main has moved. Dispatch a fresh dry run before publishing."
+            exit 1
+          fi
+
+      - name: Sync Telegram sticker packs
+        id: sync
+        env:
+          CAT_STICKER_MAKER_BOT_TOKEN: ${{ secrets.CAT_STICKER_MAKER_BOT_TOKEN }}
+          TELEGRAM_USER_ID: ${{ secrets.TELEGRAM_USER_ID }}
+          PUBLISH: ${{ inputs.publish }}
+          ALLOW_REMOVALS: ${{ inputs.allow_removals }}
+        run: |
+          flags=(--state "$RUNNER_TEMP/cat-sticker-sync/sticker-state.json")
+          if [[ "$PUBLISH" == "true" ]]; then
+            flags+=(--publish)
+          fi
+          if [[ "$ALLOW_REMOVALS" == "true" ]]; then
+            flags+=(--allow-removals)
+          fi
+          python scripts/cat_telegram_sticker_maker.py "${flags[@]}"
+
+      - name: Save sticker state
+        if: ${{ always() && inputs.publish && (steps.sync.outcome == 'success' || steps.sync.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cat-sticker-state
+          path: ${{ runner.temp }}/cat-sticker-sync/sticker-state.json
+          overwrite: true
+          if-no-files-found: ignore
