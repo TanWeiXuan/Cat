@@ -1,0 +1,4 @@
+-r all.txt
+pytest>=8,<10
+pytest-asyncio>=1,<2
+ruff==0.17.8

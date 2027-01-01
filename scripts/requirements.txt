@@ -1,3 +1,2 @@
-# Backward-compatible aggregate requirements file.
-# Prefer script-specific files under ../requirements/.
--r ../requirements/all.txt
+# Backwards-compatible entry point for installing all runtime dependencies.
+-r requirements/all.txt
