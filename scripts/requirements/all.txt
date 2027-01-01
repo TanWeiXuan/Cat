@@ -1,4 +1,2 @@
--r base.txt
-numpy==2.3.4
-opencv_python>=4.11
-python-telegram-bot==22.5
+-r video.txt
+-r cat_telegram_sticker_maker.txt
