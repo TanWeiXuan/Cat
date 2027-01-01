@@ -8,7 +8,9 @@ The workflow permits the Cat repository’s `main` branch and serializes sync ru
 
 Telegram exposes sticker IDs without the source filenames or search keywords. Each live sticker needs a reviewed filename mapping or an explicit entry in the list of stickers to preserve before publishing can begin. [Telegram Sticker object](https://core.telegram.org/bots/api#sticker)
 
-Install the sticker dependencies and make the bot token available in the local environment. Use the checkout with the source artwork you expect the packs to contain.
+For the first run, choose **Export previews and a draft mapping** in **Make Cat Stickers**. This read-only mode takes precedence over the publish options. Download the `cat-sticker-inventory` artifact within seven days. It contains previews of the public stickers, their IDs and a draft mapping. You can do this entirely in Actions without copying credentials to your computer.
+
+For a local inventory instead, install the sticker dependencies and set `CAT_STICKER_MAKER_BOT_TOKEN` in your environment. Use a checkout with the source artwork you expect the packs to contain.
 
 ```sh
 python -m pip install -r scripts/requirements/cat_telegram_sticker_maker.txt
@@ -17,7 +19,7 @@ python scripts/cat_telegram_sticker_maker.py --inspect /tmp/cat-sticker-inventor
 
 The command reads Telegram and writes an inventory CSV and numbered previews to the new directory. Exact pixel matches appear as filename suggestions in the CSV. Review the previews for missing or ambiguous matches, including stickers Telegram may have recompressed.
 
-Create `scripts/sticker-state.json` with one entry per existing pack. Substitute the real filenames and the `file_unique_id` values from the CSV. Use `"sha256": null` only after verifying that the listed sticker represents the current PNG. If a remote sticker has no corresponding source file and should be retained, put its ID in `preserve`. Leave ambiguous stickers unresolved until you can identify them. Preserved stickers occupy pack slots and the sync leaves them in place.
+Start with `sticker-state.draft.json`, which includes only unique exact matches. Review those matches, then fill in any missing filenames and `file_unique_id` values from the CSV. Save the result as `scripts/sticker-state.json` with one entry per existing pack. Use `"sha256": null` only after verifying that the listed sticker represents the current PNG. If a remote sticker has no corresponding source file and should be retained, put its ID in `preserve`. Leave ambiguous stickers unresolved until you can identify them. Preserved stickers occupy pack slots and the sync leaves them in place.
 
 ```json
 {

@@ -17,8 +17,9 @@ from functools import partial
 from pathlib import Path
 
 from common.config import BACKGROUND_RGBA, POSES, Pose
+from common.image_utils import color_mask
 from common.validation import cat_name
-from PIL import Image, ImageChops
+from PIL import Image
 from telegram import Bot, InputFile, InputSticker, Sticker
 from telegram.error import BadRequest, NetworkError, RetryAfter, TelegramError
 
@@ -93,11 +94,7 @@ def prepare(path: Path, pose: Pose, expected_size: tuple[int, int]) -> Artwork:
     with Image.open(path) as source:
         image = source.crop(pose.roi).convert("RGBA")
 
-    matches = [
-        channel.point(lambda value: 255 if value == expected else 0)
-        for channel, expected in zip(image.split()[:3], BACKGROUND_RGBA[:3], strict=True)
-    ]
-    background = ImageChops.multiply(ImageChops.multiply(matches[0], matches[1]), matches[2])
+    background = color_mask(image.split()[:3], BACKGROUND_RGBA[:3])
     image.paste((255, 255, 255, 0), mask=background)
     image.thumbnail((512, 512), Image.Resampling.LANCZOS)
     if max(image.size) != 512 or image.getchannel("A").getbbox() is None:
@@ -286,6 +283,7 @@ async def inspect_packs(bot, poses, artwork_by_pose, output: Path) -> None:
     if not username:
         raise SyncError("Telegram did not return a bot username")
     output.mkdir()
+    draft = StateFile(output / "sticker-state.draft.json")
     with (output / "inventory.csv").open("w", newline="", encoding="utf-8") as inventory:
         writer = csv.writer(inventory)
         writer.writerow(["pack", "position", "file_unique_id", "preview", "exact_matches"])
@@ -293,6 +291,9 @@ async def inspect_packs(bot, poses, artwork_by_pose, output: Path) -> None:
             name = pack_name(pose, username)
             remote = await fetch_pack(bot, name) or []
             local = artwork_by_pose[pose.name]
+            proposed = PackState()
+            draft.packs[name] = proposed
+            ambiguous = set()
             for position, sticker in enumerate(remote, start=1):
                 preview, matches = "", ""
                 if not (sticker.is_animated or sticker.is_video):
@@ -304,10 +305,18 @@ async def inspect_packs(bot, poses, artwork_by_pose, output: Path) -> None:
                     matches = " | ".join(
                         item.filename for item in local.values() if item.sha256 == digest
                     )
+                    if matches in local and matches not in ambiguous:
+                        # Do not guess when more than one live sticker matches the same file.
+                        if matches in proposed.stickers:
+                            del proposed.stickers[matches]
+                            ambiguous.add(matches)
+                        else:
+                            proposed.stickers[matches] = Entry(sticker.file_unique_id, None)
                     preview = f"{pose.name}-{position:03}.png"
                     image.thumbnail((128, 128), Image.Resampling.LANCZOS)
                     image.save(output / preview)
                 writer.writerow([name, position, sticker.file_unique_id, preview, matches])
+    draft.save()
     print(f"Sticker inventory saved to {output / 'inventory.csv'}.")
 
 

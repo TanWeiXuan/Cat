@@ -208,3 +208,36 @@ def test_create_and_explicitly_remove_managed_sticker(tmp_path):
     assert sync(bot, path, [artwork(FROG)], user_id=123, allow_removals=True) == 0
     assert bot.writes == [("delete", "file-cat_sitting_old")]
     assert OLD not in stickers.load_state(path)[PACK].stickers
+
+
+def test_inventory_suggests_only_unambiguous_matches(tmp_path):
+    import io
+    from unittest.mock import AsyncMock
+
+    from PIL import Image
+
+    bot = FakeBot(["first", "second", "third"])
+    for sticker in bot.pack:
+        sticker.is_animated = sticker.is_video = False
+    pictures = [Image.new("RGBA", (10, 10), color) for color in ("black", "white")]
+    images = []
+    for image, filename in zip(pictures, (FROG, FOX), strict=True):
+        buffer = io.BytesIO()
+        image.save(buffer, format="PNG")
+        images.append(
+            stickers.Artwork(filename, "example", buffer.getvalue(), stickers.pixel_digest(image))
+        )
+    bot.get_file = AsyncMock(
+        side_effect=[
+            SimpleNamespace(download_as_bytearray=AsyncMock(return_value=image.png))
+            for image in (images[0], images[1], images[1])
+        ]
+    )
+    directory = tmp_path / "inventory"
+    asyncio.run(
+        stickers.inspect_packs(bot, [POSE], {POSE.name: {a.filename: a for a in images}}, directory)
+    )
+    assert bot.writes == []
+    mapping = stickers.load_state(directory / "sticker-state.draft.json")[PACK]
+    assert mapping.stickers == {FROG: stickers.Entry("first", None)}
+    assert len(list(directory.glob("*.png"))) == 3

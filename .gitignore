@@ -7,3 +7,5 @@ __pycache__/
 /reports/
 .coverage
 .DS_Store
+/.cat-sticker-state.json
+/.cat-sticker-state.json.lock

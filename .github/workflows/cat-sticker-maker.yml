@@ -3,6 +3,10 @@ name: Make Cat Stickers
 on:
   workflow_dispatch:
     inputs:
+      inventory_only:
+        description: Export previews and a draft mapping without changing the packs
+        type: boolean
+        default: false
       publish:
         description: Apply the plan to Telegram
         type: boolean
@@ -45,7 +49,23 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r scripts/requirements/cat_telegram_sticker_maker.txt
 
+      - name: Inspect existing packs without publishing
+        if: inputs.inventory_only
+        env:
+          CAT_STICKER_MAKER_BOT_TOKEN: ${{ secrets.CAT_STICKER_MAKER_BOT_TOKEN }}
+        run: python scripts/cat_telegram_sticker_maker.py --inspect "$RUNNER_TEMP/cat-sticker-inventory"
+
+      - name: Save the read-only inventory
+        if: inputs.inventory_only
+        uses: actions/upload-artifact@v7
+        with:
+          name: cat-sticker-inventory
+          path: ${{ runner.temp }}/cat-sticker-inventory/
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Restore sticker state
+        if: ${{ !inputs.inventory_only }}
         env:
           GH_TOKEN: ${{ github.token }}
           USE_REPOSITORY_STATE: ${{ inputs.use_repository_state }}
@@ -74,7 +94,7 @@ jobs:
           fi
 
       - name: Check the current main revision
-        if: inputs.publish
+        if: inputs.publish && !inputs.inventory_only
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -86,9 +106,11 @@ jobs:
 
       - name: Sync Telegram sticker packs
         id: sync
+        if: ${{ !inputs.inventory_only }}
         env:
           CAT_STICKER_MAKER_BOT_TOKEN: ${{ secrets.CAT_STICKER_MAKER_BOT_TOKEN }}
           TELEGRAM_USER_ID: ${{ secrets.TELEGRAM_USER_ID }}
+          PTB_TIMEDELTA: "1"
           PUBLISH: ${{ inputs.publish }}
           ALLOW_REMOVALS: ${{ inputs.allow_removals }}
         run: |
