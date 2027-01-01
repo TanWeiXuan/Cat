@@ -1,6 +1,12 @@
 # Cat
 
-**[Draw a sitting cat in the web editor](https://tanweixuan.github.io/Cat-pages/)**
+Two poses, one black brush. Give a cat an expression and add it to the collection.
+
+**[Draw a sitting cat in the web editor](https://tanweixuan.github.io/Cat-pages/)** · [Browse the gallery](#cat-gallery) · [Get the stickers](#telegram-stickers)
+
+<a href="cats/cat_sitting_otter.png"><img src="scripts/misc/jpeg_cats/cat_sitting_otter.jpg" width="30%" alt="Sitting otter cat sticking out its tongue"></a>
+<a href="cats_2/cat_standing_angry.png"><img src="scripts/misc/jpeg_cats_2/cat_standing_angry.jpg" width="30%" alt="Standing cat with an angry frown"></a>
+<a href="cats/cat_sitting_uwu.png"><img src="scripts/misc/jpeg_cats/cat_sitting_uwu.jpg" width="30%" alt="Sitting cat with closed eyes and a contented smile"></a>
 
 ## Contribute a cat
 
@@ -15,6 +21,8 @@
 - [Add Standing Cats to Telegram](https://t.me/addstickers/Standing_Cats_by_CatStickerMaker_bot)
 
 ## Cat gallery
+
+Open either pose below to find a cat. Each name links to the original PNG. The [JSON catalogue](cats.json) lists every name, pose, image and thumbnail.
 
 <!-- BEGIN CAT GALLERY -->
 
