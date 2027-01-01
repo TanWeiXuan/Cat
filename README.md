@@ -1,9 +1,5 @@
 # Cat.
 
-#### Cat Web Editor
-
-Too lazy to open Microsoft Paint? Draw your cat [here](https://tanweixuan.github.io/Cat-pages/).
-
 #### How to contribute
 
 1. Create a copy of `cat_sitting_template.png` or `cat_standing_template.png` in the [`cat_templates`](cat_templates/) folder.
@@ -19,6 +15,10 @@ Too lazy to open Microsoft Paint? Draw your cat [here](https://tanweixuan.github
    - Standing cats go in `cats_2/`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for more details.
+
+#### Cat Web Editor
+
+Too lazy to open Microsoft Paint? Draw your cat [here](https://tanweixuan.github.io/Cat-pages/).
 
 #### Cat Telegram Stickers
 
