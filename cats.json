@@ -1,0 +1,920 @@
+[
+  {
+    "pose": "sitting",
+    "name": "$_$",
+    "image": "cats/cat_sitting_$_$.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_$_$.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "0",
+    "image": "cats/cat_sitting_0.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_0.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "1",
+    "image": "cats/cat_sitting_1.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_1.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "10",
+    "image": "cats/cat_sitting_10.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_10.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "11",
+    "image": "cats/cat_sitting_11.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_11.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "12",
+    "image": "cats/cat_sitting_12.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_12.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "13",
+    "image": "cats/cat_sitting_13.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_13.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "14",
+    "image": "cats/cat_sitting_14.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_14.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "15",
+    "image": "cats/cat_sitting_15.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_15.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "16",
+    "image": "cats/cat_sitting_16.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_16.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "2",
+    "image": "cats/cat_sitting_2.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_2.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "2024NewYear",
+    "image": "cats/cat_sitting_2024NewYear.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_2024NewYear.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "2026NewYear",
+    "image": "cats/cat_sitting_2026NewYear.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_2026NewYear.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "3",
+    "image": "cats/cat_sitting_3.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_3.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "4",
+    "image": "cats/cat_sitting_4.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_4.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "5",
+    "image": "cats/cat_sitting_5.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_5.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "6",
+    "image": "cats/cat_sitting_6.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_6.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "7",
+    "image": "cats/cat_sitting_7.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_7.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "8",
+    "image": "cats/cat_sitting_8.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_8.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "9",
+    "image": "cats/cat_sitting_9.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_9.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "DoraMaar",
+    "image": "cats/cat_sitting_DoraMaar.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_DoraMaar.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "Jack-O-Lantern",
+    "image": "cats/cat_sitting_Jack-O-Lantern.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_Jack-O-Lantern.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "O_O",
+    "image": "cats/cat_sitting_O_O.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_O_O.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "X_X",
+    "image": "cats/cat_sitting_X_X.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_X_X.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "^_^",
+    "image": "cats/cat_sitting_^_^.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_^_^.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "aang",
+    "image": "cats/cat_sitting_aang.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_aang.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "angry",
+    "image": "cats/cat_sitting_angry.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_angry.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "angry2",
+    "image": "cats/cat_sitting_angry2.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_angry2.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "annoyed",
+    "image": "cats/cat_sitting_annoyed.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_annoyed.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "batman",
+    "image": "cats/cat_sitting_batman.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_batman.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "battlecat",
+    "image": "cats/cat_sitting_battlecat.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_battlecat.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "battlecat2",
+    "image": "cats/cat_sitting_battlecat2.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_battlecat2.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "bulbasaur",
+    "image": "cats/cat_sitting_bulbasaur.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_bulbasaur.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "cat",
+    "image": "cats/cat_sitting_cat.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_cat.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "chiyo-chichi",
+    "image": "cats/cat_sitting_chiyo-chichi.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_chiyo-chichi.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "creeper",
+    "image": "cats/cat_sitting_creeper.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_creeper.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "dead",
+    "image": "cats/cat_sitting_dead.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_dead.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "descartes",
+    "image": "cats/cat_sitting_descartes.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_descartes.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "dino_ranger",
+    "image": "cats/cat_sitting_dino_ranger.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_dino_ranger.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "disturbed",
+    "image": "cats/cat_sitting_disturbed.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_disturbed.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "ditto1",
+    "image": "cats/cat_sitting_ditto1.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_ditto1.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "dizzy",
+    "image": "cats/cat_sitting_dizzy.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_dizzy.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "dobby",
+    "image": "cats/cat_sitting_dobby.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_dobby.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "domo",
+    "image": "cats/cat_sitting_domo.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_domo.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "dooby",
+    "image": "cats/cat_sitting_dooby.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_dooby.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "doraemon",
+    "image": "cats/cat_sitting_doraemon.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_doraemon.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "duck",
+    "image": "cats/cat_sitting_duck.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_duck.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "emo",
+    "image": "cats/cat_sitting_emo.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_emo.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "eyepatch",
+    "image": "cats/cat_sitting_eyepatch.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_eyepatch.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "eyeroll",
+    "image": "cats/cat_sitting_eyeroll.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_eyeroll.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "frog_eyes",
+    "image": "cats/cat_sitting_frog_eyes.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_frog_eyes.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "gengar",
+    "image": "cats/cat_sitting_gengar.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_gengar.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "glasses",
+    "image": "cats/cat_sitting_glasses.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_glasses.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "gojo",
+    "image": "cats/cat_sitting_gojo.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_gojo.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "haniwa",
+    "image": "cats/cat_sitting_haniwa.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_haniwa.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "harry_potter",
+    "image": "cats/cat_sitting_harry_potter.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_harry_potter.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "hole",
+    "image": "cats/cat_sitting_hole.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_hole.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "jake-the-cat",
+    "image": "cats/cat_sitting_jake-the-cat.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_jake-the-cat.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "kamen_rider",
+    "image": "cats/cat_sitting_kamen_rider.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_kamen_rider.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "kamineko",
+    "image": "cats/cat_sitting_kamineko.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_kamineko.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "kitty_white",
+    "image": "cats/cat_sitting_kitty_white.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_kitty_white.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "kuromi",
+    "image": "cats/cat_sitting_kuromi.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_kuromi.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "man_face",
+    "image": "cats/cat_sitting_man_face.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_man_face.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "mario",
+    "image": "cats/cat_sitting_mario.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_mario.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "mask",
+    "image": "cats/cat_sitting_mask.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_mask.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "mimikyu",
+    "image": "cats/cat_sitting_mimikyu.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_mimikyu.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "move-in_martin",
+    "image": "cats/cat_sitting_move-in_martin.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_move-in_martin.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "notvampire",
+    "image": "cats/cat_sitting_notvampire.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_notvampire.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "oof",
+    "image": "cats/cat_sitting_oof.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_oof.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "otter",
+    "image": "cats/cat_sitting_otter.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_otter.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "patrick",
+    "image": "cats/cat_sitting_patrick.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_patrick.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "pepe",
+    "image": "cats/cat_sitting_pepe.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_pepe.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "plankton",
+    "image": "cats/cat_sitting_plankton.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_plankton.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "round_glasses",
+    "image": "cats/cat_sitting_round_glasses.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_round_glasses.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "sad",
+    "image": "cats/cat_sitting_sad.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_sad.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "scream",
+    "image": "cats/cat_sitting_scream.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_scream.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "sharingan",
+    "image": "cats/cat_sitting_sharingan.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_sharingan.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "shocked",
+    "image": "cats/cat_sitting_shocked.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_shocked.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "sick",
+    "image": "cats/cat_sitting_sick.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_sick.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "sideeye",
+    "image": "cats/cat_sitting_sideeye.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_sideeye.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "skull",
+    "image": "cats/cat_sitting_skull.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_skull.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "smug",
+    "image": "cats/cat_sitting_smug.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_smug.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "son_of_cat",
+    "image": "cats/cat_sitting_son_of_cat.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_son_of_cat.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "spidermeoww",
+    "image": "cats/cat_sitting_spidermeoww.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_spidermeoww.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "squidward",
+    "image": "cats/cat_sitting_squidward.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_squidward.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "stand-up_stacey",
+    "image": "cats/cat_sitting_stand-up_stacey.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_stand-up_stacey.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "stare",
+    "image": "cats/cat_sitting_stare.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_stare.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "sukuna",
+    "image": "cats/cat_sitting_sukuna.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_sukuna.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "surprised",
+    "image": "cats/cat_sitting_surprised.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_surprised.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "tf2pyro",
+    "image": "cats/cat_sitting_tf2pyro.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_tf2pyro.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "tired",
+    "image": "cats/cat_sitting_tired.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_tired.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "tobi",
+    "image": "cats/cat_sitting_tobi.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_tobi.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "tobi_mask",
+    "image": "cats/cat_sitting_tobi_mask.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_tobi_mask.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "tomodachi",
+    "image": "cats/cat_sitting_tomodachi.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_tomodachi.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "unamused",
+    "image": "cats/cat_sitting_unamused.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_unamused.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "unamused2",
+    "image": "cats/cat_sitting_unamused2.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_unamused2.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "uwu",
+    "image": "cats/cat_sitting_uwu.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_uwu.jpg"
+  },
+  {
+    "pose": "sitting",
+    "name": "vampire",
+    "image": "cats/cat_sitting_vampire.png",
+    "thumbnail": "scripts/misc/jpeg_cats/cat_sitting_vampire.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "0",
+    "image": "cats_2/cat_standing_0.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_0.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "10",
+    "image": "cats_2/cat_standing_10.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_10.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "11",
+    "image": "cats_2/cat_standing_11.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_11.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "13",
+    "image": "cats_2/cat_standing_13.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_13.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "2",
+    "image": "cats_2/cat_standing_2.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_2.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "2024NewYear",
+    "image": "cats_2/cat_standing_2024NewYear.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_2024NewYear.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "4",
+    "image": "cats_2/cat_standing_4.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_4.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "5",
+    "image": "cats_2/cat_standing_5.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_5.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "6",
+    "image": "cats_2/cat_standing_6.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_6.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "7",
+    "image": "cats_2/cat_standing_7.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_7.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "8",
+    "image": "cats_2/cat_standing_8.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_8.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "9",
+    "image": "cats_2/cat_standing_9.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_9.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "DoraMaar",
+    "image": "cats_2/cat_standing_DoraMaar.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_DoraMaar.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "Jack-O-Lantern",
+    "image": "cats_2/cat_standing_Jack-O-Lantern.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_Jack-O-Lantern.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "O_O",
+    "image": "cats_2/cat_standing_O_O.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_O_O.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "^_^",
+    "image": "cats_2/cat_standing_^_^.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_^_^.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "aang",
+    "image": "cats_2/cat_standing_aang.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_aang.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "angry",
+    "image": "cats_2/cat_standing_angry.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_angry.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "annoyed",
+    "image": "cats_2/cat_standing_annoyed.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_annoyed.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "batman",
+    "image": "cats_2/cat_standing_batman.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_batman.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "battlecat",
+    "image": "cats_2/cat_standing_battlecat.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_battlecat.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "bulbasaur",
+    "image": "cats_2/cat_standing_bulbasaur.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_bulbasaur.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "cat",
+    "image": "cats_2/cat_standing_cat.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_cat.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "chiyo-chichi",
+    "image": "cats_2/cat_standing_chiyo-chichi.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_chiyo-chichi.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "creeper",
+    "image": "cats_2/cat_standing_creeper.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_creeper.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "dino_ranger",
+    "image": "cats_2/cat_standing_dino_ranger.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_dino_ranger.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "disturbed",
+    "image": "cats_2/cat_standing_disturbed.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_disturbed.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "ditto1",
+    "image": "cats_2/cat_standing_ditto1.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_ditto1.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "dizzy",
+    "image": "cats_2/cat_standing_dizzy.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_dizzy.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "doraemon",
+    "image": "cats_2/cat_standing_doraemon.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_doraemon.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "duck",
+    "image": "cats_2/cat_standing_duck.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_duck.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "eyeroll",
+    "image": "cats_2/cat_standing_eyeroll.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_eyeroll.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "gojo",
+    "image": "cats_2/cat_standing_gojo.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_gojo.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "hole",
+    "image": "cats_2/cat_standing_hole.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_hole.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "kamineko",
+    "image": "cats_2/cat_standing_kamineko.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_kamineko.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "man_face",
+    "image": "cats_2/cat_standing_man_face.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_man_face.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "mario",
+    "image": "cats_2/cat_standing_mario.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_mario.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "mimikyu",
+    "image": "cats_2/cat_standing_mimikyu.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_mimikyu.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "minion",
+    "image": "cats_2/cat_standing_minion.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_minion.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "notvampire",
+    "image": "cats_2/cat_standing_notvampire.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_notvampire.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "oof",
+    "image": "cats_2/cat_standing_oof.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_oof.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "patrick",
+    "image": "cats_2/cat_standing_patrick.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_patrick.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "pepe",
+    "image": "cats_2/cat_standing_pepe.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_pepe.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "round_glasses",
+    "image": "cats_2/cat_standing_round_glasses.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_round_glasses.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "sad",
+    "image": "cats_2/cat_standing_sad.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_sad.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "sharingan",
+    "image": "cats_2/cat_standing_sharingan.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_sharingan.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "sideeye",
+    "image": "cats_2/cat_standing_sideeye.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_sideeye.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "skull",
+    "image": "cats_2/cat_standing_skull.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_skull.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "smug",
+    "image": "cats_2/cat_standing_smug.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_smug.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "son_of_cat",
+    "image": "cats_2/cat_standing_son_of_cat.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_son_of_cat.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "squidward",
+    "image": "cats_2/cat_standing_squidward.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_squidward.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "tobi",
+    "image": "cats_2/cat_standing_tobi.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_tobi.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "tobi_mask",
+    "image": "cats_2/cat_standing_tobi_mask.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_tobi_mask.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "unamused",
+    "image": "cats_2/cat_standing_unamused.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_unamused.jpg"
+  },
+  {
+    "pose": "standing",
+    "name": "uwu",
+    "image": "cats_2/cat_standing_uwu.png",
+    "thumbnail": "scripts/misc/jpeg_cats_2/cat_standing_uwu.jpg"
+  }
+]
